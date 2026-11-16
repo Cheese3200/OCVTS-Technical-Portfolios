@@ -227,3 +227,58 @@ footer {
     z-index: 99;
     background-color:#475569;
 }
+
+/* Challenge 20.1 - Delayed Welcome Modal */
+.welcome-modal[hidden] {
+    display: none;
+}
+
+.welcome-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.welcome-modal__content {
+    position: relative;
+    width: min(100%, 420px);
+    padding: 32px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1e293b;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+.welcome-modal__content h2 {
+    margin: 0 0 12px;
+}
+
+.welcome-modal__close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+.welcome-modal__button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.welcome-modal__button:hover {
+    background: #1d4ed8;
+}
