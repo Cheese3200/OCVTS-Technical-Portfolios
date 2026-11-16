@@ -1,4 +1,4 @@
-<!--Chapter 20-->
+<!--Chapter 19-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -32,6 +32,8 @@
       </header> <!-- ONLY ONE -->
 
       <main>             
+
+        <p>Last updated: <span id="lastUpdated"></span></p>
 
           <button onclick="toggleTheme()">Toggle Theme</button>
 
@@ -517,6 +519,77 @@ featuredProjects.forEach(project => {
     projectsContainer.appendChild(card);
 
 });
+
+const projectsgrid = [
+  { title: "Project 1" },
+  { title: "Project 2" },
+  { title: "Technichal Portfolio" },
+];
+
+function showRandomProject() {
+  const index = Math.floor(Math.random() * projects.length);
+
+  console.log("Today's featured project: " + projects[index].title);
+}
+
+showRandomProject();
+
+const rawInput = "  Alex Morgan  ";
+
+
+const trimmed = rawInput.trim();
+console.log("After trim:", trimmed);
+
+
+const lowercased = trimmed.toLowerCase();
+console.log("After lowercase:", lowercased);
+
+
+const noNumbers = lowercased.replace(/[0-9]/g, "");
+console.log("After removing numbers:", noNumbers);
+
+
+function capitalizeWords(text) {
+  return text.replace(/\b\w/g, function(letter) {
+    return letter.toUpperCase();
+  });
+}
+
+const capitalized = capitalizeWords(noNumbers);
+console.log("After capitalization:", capitalized);
+
+ const now = new Date();
+
+    const formattedDate = now.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+
+    function getRelativeTime(date) {
+      const now = new Date();
+      const difference = now - date;
+
+      const seconds = Math.floor(difference / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+
+      if (seconds < 60) {
+        return "just now";
+      } else if (minutes < 60) {
+        return minutes + " minutes ago";
+      } else if (hours < 24) {
+        return hours + " hours ago";
+      } else {
+        return days + " days ago";
+      }
+    }
+
+    document.getElementById("lastUpdated").textContent =
+      formattedDate + " (Updated " + getRelativeTime(now) + ")";
+
+
     </script>
     
   </body> <!-- ONLY ONE -->   
