@@ -1,0 +1,490 @@
+<!--Chapter 20-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <title>Chase Sheridan</title>
+      <!--Portfolio Website-->
+      
+      <!--meta information goes here-->
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="author" content="Chase Sheridan">
+      <meta name="description" content="Chase Sheridan's personal portfolio website showcasing my development work.">
+      <title>My Portfolio</title>
+      <link rel="stylesheet" href="style.css">
+
+  </head>
+    <body>
+      <h1>Hello World</h1>
+      <!--Add sections here-->
+      
+      <!-- Header / Hero Section -->
+      <header>
+          <!-- Navigation -->
+          <nav>
+              <ul>
+                  <li><a href="#about">About</a></li>
+                  <li><a href="#projects">Projects</a></li>
+                  <li><a href="#skills">Skills</a></li>
+                  <li><a href="#contact">Contact</a></li>
+              </ul>
+          </nav>
+      </header> <!-- ONLY ONE -->
+
+      <main>             
+
+          <button onclick="toggleTheme()">Toggle Theme</button>
+
+          <!-- About Section -->
+           <div class="container">
+            <section id="about">
+              <h2>About Me</h2>
+              <div class="about-content">
+                  <!-- Image -->
+                  <figure>
+                      <img src="https://media.tenor.com/kJoE-G4uD1oAAAAe/wenomechainsama.png" alt="summa dawg" width="400" height="400">
+                      <figcaption>Chase Sheridan - summa dawg</figcaption>
+                  </figure>
+
+                  <!-- Paragraphs -->
+                  <p>My name is <strong>Chase Sheridan</strong>, I am 17 years old, and I am aiming to be in some type of profession that uses programming. <em>Something I really find appealing with coding would be designing games.</em></p>
+
+                  <!-- Quick Facts -->
+                  <aside>
+                      <h3>Quick Facts</h3>
+                      <p>Location</p>
+                      <p>Availability</p>
+                      <p>Favorite Editor</p>
+                  </aside>
+              </div>
+
+              <!-- My Philosophy -->
+              <p>My Philosophy.</p>
+              <blockquote>"The only thing that matters is how you face it when the cards don't come up your way" <cite>Spider-Man</cite></blockquote>
+
+              <!--embedded media goes here-->
+              <video width="320" controls poster="path-to-your-image.jpg">
+                <source src="path-to-your-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <audio>
+                <source src="path-to-your-audio.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+          </section>
+          </div> 
+          <!-- Projects Section -->
+           <div class="container">
+            <section id="projects">
+              <h2>Projects</h2>
+              <!-- Project details -->
+              <table>
+                  <thead>
+                      <tr>
+                          <th>Technologies</th>
+                          <th>Year</th>
+                          <th>Status</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr>
+                          <td>Portfolio Website</td>
+                          <td>A personal portfolio website showcasing my development work.</td>
+                          <td>HTML, CSS, JavaScript</td>
+                      </tr>
+                  </tbody>
+              </table>
+
+              <!-- Featured Projects -->
+              <h2>Featured Projects</h2>
+              <div class="projects-grid">
+                  <!-- Project cards with images -->
+                   <div class="project-card">
+                    <span class="badge">Featured</span>
+                    
+                   <!-- card content 1 -->
+            <figure>
+                <img src="FavoritesHub.png" alt="Screenshot of Project 1" width="200" height="200">
+                <figcaption>FavoritesHub</figcaption>
+            </figure>
+                </div>
+
+            <div class="project-card">
+                    <!-- card content 2 -->
+            <figure>
+                <img src="NYCC.png" alt="Screenshot of Project 2" width="200" height="200">
+                <figcaption>NYCC</figcaption>
+            </figure>
+                </div>
+                <div class="project-card">
+                    <!-- card content 3 -->
+            <figure>
+                <img src="TechnicalPortfolio.png" alt="Screenshot of Technical Portfolio" width="200" height="200">
+                <figcaption>Technical Portfolio</figcaption>
+            </figure>
+                    </div>
+              </div>
+
+            <p>
+                <div class="counter-box">
+                    Total Items: <strong id="project-card-count">3</strong>
+                </div>
+            </p>
+
+              <table>
+                  <!-- Additional project details -->
+                    <tbody id="projectTableBody">
+                        <span class="badge"><div class="counter-box">
+                    Total Items: <strong id="project-card-count">3</strong>
+                    </div></span>
+                        <!-- Project Rows -->
+
+                <div class="project-card">
+                    <!-- card content 4 -->
+            <figure>
+                <img src="" alt="Screenshot of Project 4" width="200" height="200">
+                <figcaption>Project 4</figcaption>
+            </figure>
+                </div>
+
+                <div class="project-card">
+                    <!-- card content 5 -->
+            <figure>
+                <img src="" alt="Screenshot of Project 5" width="200" height="200">
+                <figcaption>Project 5</figcaption>
+            </figure>
+                </div>
+
+                <div class="project-card">
+                    <!-- card content 6 -->
+            <figure>
+                <img src="" alt="Screenshot of Project 6" width="200" height="200">
+                <figcaption>Project 6</figcaption>
+            </figure>
+                </div>
+
+                    </tbody>
+              </table>
+          </section>
+            </div>
+          <!-- Skills Section -->
+           <div class="container">
+            <section id="skills">
+              <h2>Skills</h2>
+              <!-- Skills list -->
+
+                <select onchange="filterProjects(this.value)">
+                    <option value="all">All</option>
+                    <option value="web">Web</option>
+                    <option value="app">App</option>
+                </select>
+
+              <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+              </ul>
+
+              <h3>Technical Skills</h3>
+              <ul>
+                  <li>JavaScript</li>
+                  <li>Python</li>
+                  <li>Java</li>
+                  <li>C++</li>
+                  <li>CSS</li>
+                  <li>HTML
+                      <ul>
+                          <li>HTML5</li>
+                          <li>DOM Manipulation</li>
+                      </ul>
+                  </li>
+              </ul>
+
+              <h3>Career Timeline</h3>
+              <!-- Timeline list -->
+              <ol>
+                  <li><em>September</em> <strong>2026</strong> - Started <strong>HTML.</strong> Started learning how to use it.</li>
+                  <li><em>September</em> <strong>2026</strong> - Started <strong>CSS.</strong> Started learning to use CSS and stylize our content.</li>
+                  <li><em>October</em> <strong>2026</strong> - Started <strong>mini projects.</strong> Started learning how to use our newfound skills on our own.</li>
+              </ol>
+          </section>
+            </div>
+          <!-- Contact Section -->
+           <div class="container">
+            <section id="contact">
+              <h2>Contact</h2>
+              <!-- Contact info -->
+              <a href="mailto:my email">Email</a>
+              <a href="tel:my phone number">Phone</a>
+              <a href="javascript:window.print()">Print This Page</a>
+              <a href="#" onclick="alert('Coming soon!')"></a>   
+
+              <h2>Contact Me</h2>
+              <form id="contactForm" action="#" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+                <label for="bio">Short Bio (must be longer than 10 characters):</label>
+                <input type="text" id="bio" name="bio" minlength="10" required>
+                <button type="submit">Send Message</button>
+                <p id="errorMessage" style="color: red;"></p>
+                <button type="button" name="Clear Form" onclick="this.form.reset()">Clear Form</button>
+                <button type="button" name="Print Form" onclick="window.print()">Print Form</button>
+                <button type="button" name="Hello" onclick="sayHello()">Click Me</button>
+                <form onsubmit="return validateForm(contactForm)">
+                </form>
+              </form>
+
+              <select name="projectType" id="projectType">
+                <option value="web">Web Development</option>
+                <option value="mobile">Mobile App</option>
+                <option value="design">UI/UX Design</option>
+                <option value="marketing">Digital Marketing</option>
+              </select>
+
+              <fieldset>
+                <legend>Budget</legend>
+                <label><input type="radio" name="budget" value="$1k-$5k" checked>$1k-$5k</label>
+                <label><input type="radio" name="budget" value="$5k-$15k">$5k-$15k</label>
+                <label><input type="radio" name="budget" value="$15k+">$15k+</label>
+                <label><input type="checkbox" name="newsletter" value="yes"> Subscribe to updates</label>
+              </fieldset>
+          </section>
+          </div>
+
+          <button id="backToTop">&#8679;</button>
+
+      </main> <!-- ONLY ONE -->
+
+      <hr>
+      
+      <!-- Footer -->
+        <footer >
+            <p>&copy; <span id="year">2023</span> Chase Sheridan</p>
+          <!-- Social links -->
+          <a href="https://github.com/Cheese3200" target="_blank" rel="noopener noreferrer">https://github.com/Cheese3200</a> <p>GitHub</p>
+          <a href="https://linkedin.com/in/chase-sheridan" target="_blank" rel="noopener noreferrer">https://linkedin.com/in/chase-sheridan</a> <p>LinkedIn</p>
+          <p>Experience: <span id="expYears">3</span>+ years</p>
+      </footer> 
+
+    <script>
+
+        /* dark mode*/
+
+        let isDark = localStorage.getItem("theme") === "dark";
+
+            if (isDark) {
+                document.body.style.background = "#1e293b";
+                document.body.style.color = "#f8fafc";
+            }
+
+        function toggleTheme() {
+
+            if (!isDark) {
+                document.body.style.background = "#1e293b";
+                document.body.style.color = "#f8fafc";
+
+            localStorage.setItem("theme", "dark");
+            }
+
+            else {
+                document.body.style.background = "#ffffff";
+                document.body.style.color = "#000000";
+            }
+
+            localStorage.setItem("theme", "light");
+
+            isDark = !isDark
+        }
+
+        /* warning */
+
+        console.log("Welcome to Chase Sheridan's Portfolio!");
+        console.warn("Hotdog")
+        
+        /*year */
+
+        function getCurrentYear() {
+            return new Date().getFullYear();
+        }
+        document.getElementById('year').textContent = getCurrentYear();
+
+        function sayHello() {
+            alert("Thanks For Visiting!");
+        }
+
+        function calculateExperience(startYear) {
+            const currentYear = new Date().getFullYear();
+            return currentYear - parseInt(startYear, 10);
+        }
+
+        /* error message */
+
+        document.querySelectorAll('table tbody tr')
+        console.length
+
+        .value.trim() === "" ? alert("Please fill out the form.") : false;
+        value.trim() === "valid" ? alert("Message Sent!") : false;
+
+        const form = document.getElementById('myForm');
+        const textInput = document.getElementById('textInput');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', function(event) {
+            if (textInput.value.length > 10) {
+        event.preventDefault(); // Stops the form from submitting
+        errorMessage.textContent = 'Error: Text cannot be longer than 10 characters.';
+        } else {
+         errorMessage.textContent = '';
+        }
+        });
+
+        /* skills */
+
+        const extraSkills = ["JavaScript", "React", "Node.js", "Git"];
+
+        const skillsList = document.querySelector("#skillsList");
+
+        extraSkills.forEach(function(skill) {
+
+        const li = document.createElement("li");
+
+        li.textContent = skill;
+
+        skillsList.appendChild(li);
+
+    });
+
+    /* Project card */
+
+    function filterProjects(category) {
+
+    const filters = {
+        all: () => {
+            projectCards.forEach(card => {
+                card.style.display = "block";
+            });
+        },
+
+        web: () => {
+            projectCards.forEach(card => {
+                card.style.display =
+                    card.classList.contains("web") ? "block" : "none";
+            });
+        },
+
+        app: () => {
+            projectCards.forEach(card => {
+                card.style.display =
+                    card.classList.contains("app") ? "block" : "none";
+            });
+        }
+    };
+
+    (filters[category] || filters.all)();
+}
+
+/* projects array */
+
+const projects = [
+    {
+        title: "Travel Website",
+        tech: "HTML, CSS, JavaScript",
+        image: "travel.jpg",
+        description: "A website showcasing travel destinations.",
+        featured: true,
+        year: 2025
+    },
+
+    {
+        title: "Weather App",
+        tech: "HTML, CSS, JavaScript",
+        image: "weather.jpg",
+        description: "An app that displays weather information.",
+        featured: false,
+        year: 2024
+    },
+
+    {
+        title: "Portfolio Website",
+        tech: "HTML, CSS",
+        image: "portfolio.jpg",
+        description: "A personal portfolio website.",
+        featured: true,
+        year: 2026
+    }
+];
+
+projects.sort((a, b) => b.year - a.year);
+
+console.log(projects);
+
+const skills = {
+    frontend: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+    ],
+
+    backend: [
+        "Node.js",
+        "Python",
+        "PHP"
+    ],
+
+    tools: [
+        "VS Code",
+        "Git",
+        "GitHub"
+    ]
+};
+
+console.log(skills.frontend.length);
+
+const skillsJSON = JSON.stringify(skills);
+
+console.log(skillsJSON);
+
+featuredProjects.forEach(project => {
+
+    const card = document.createElement("div");
+
+    card.classList.add("project-card");
+
+    card.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.tech}</p>
+        <img src="${project.image}" alt="${project.title}">
+        <p>${project.description}</p>
+    `;
+
+    projectsContainer.appendChild(card);
+
+});
+
+const projectsContainer = document.querySelector("#projectsContainer");
+
+
+const featuredProjects = projects.filter(project => project.featured);
+
+
+featuredProjects.forEach(project => {
+
+    const card = document.createElement("div");
+
+    card.classList.add("project-card");
+
+    card.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.tech}</p>
+        <img src="${project.image}" alt="${project.title}">
+        <p>${project.description}</p>
+    `;
+
+    projectsContainer.appendChild(card);
+
+});
+    </script>
+    
+  </body> <!-- ONLY ONE -->   
+</html>
