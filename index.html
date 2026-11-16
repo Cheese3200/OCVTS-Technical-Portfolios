@@ -25,7 +25,7 @@
       <!-- Header / Hero Section -->
       <header>
           <!-- Navigation -->
-          <nav>
+          <nav id="navLinks" class="navlinks">
               <ul>
                   <li><a href="#about">About</a></li>
                   <li><a href="#projects">Projects</a></li>
@@ -130,6 +130,9 @@
             </figure>
                     </div>
               </div>
+              <div id="projectsContainer"></div>
+
+            <button id="loadMoreBtn">Load More Projects</button>
 
             <p>
                 <div class="counter-box">
@@ -595,24 +598,26 @@ console.log("After capitalization:", capitalized);
     document.getElementById("lastUpdated").textContent =
       formattedDate + " (Updated " + getRelativeTime(now) + ")";
 
-    // Select all navigation links
-const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const sections = document.querySelectorAll('section');
+    const navIndicator = document.getElementById('navIndicator');
 
-// Add smooth scrolling
-navLinks.forEach(link => {
-    link.addEventListener("click", function(event) {
+    navLinks.forEach(link => {
+        link.addEventListener("click", function(event) {
+            const targetId = this.getAttribute("href");
 
-        // Stop the default jump
-        event.preventDefault();
+            if (!targetId || !targetId.startsWith("#")) {
+                return;
+            }
 
-        // Get the section ID
-        const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
 
-        // Find the section
-        const targetElement = document.querySelector(targetId);
+            if (!targetElement) {
+                return;
+            }
 
-        // Smooth scroll to the section
-        if (targetElement) {
+            event.preventDefault();
+
             const targetPosition =
                 targetElement.getBoundingClientRect().top + window.scrollY;
 
@@ -620,9 +625,8 @@ navLinks.forEach(link => {
                 top: targetPosition,
                 behavior: "smooth"
             });
-        }
+        });
     });
-});
 
 // Scroll Progress Bar
 window.addEventListener("scroll", function() {
@@ -643,6 +647,153 @@ window.addEventListener("scroll", function() {
     document.getElementById("progressBar").style.width =
         progress + "%";
 });
+
+const projectCards = [
+    {
+        image: "images/project1.jpg",
+        title: "Project One",
+        description: "My first project."
+    },
+    {
+        image: "images/project2.jpg",
+        title: "Project Two",
+        description: "My second project."
+    },
+    {
+        image: "images/project3.jpg",
+        title: "Project Three",
+        description: "My third project."
+    },
+    {
+        image: "images/project4.jpg",
+        title: "Project Four",
+        description: "My fourth project."
+    },
+    {
+        image: "images/project5.jpg",
+        title: "Project Five",
+        description: "My fifth project."
+    },
+    {
+        image: "images/project6.jpg",
+        title: "Project Six",
+        description: "My sixth project."
+    }
+];
+
+// Select container and button
+const container = document.getElementById("projectsContainer");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+const batchSize = 3;
+let displayedProjects = 0;
+
+// Render projects
+function renderProjects() {
+
+    container.innerHTML = "";
+
+    projects.slice(0, displayedProjects).forEach(project => {
+
+        const card = document.createElement("div");
+        card.className = "project-card";
+
+        const image = document.createElement("img");
+        image.src = project.image;
+        image.alt = project.title;
+
+        const title = document.createElement("h2");
+        title.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        card.appendChild(image);
+        card.appendChild(title);
+        card.appendChild(description);
+
+        container.appendChild(card);
+    });
+
+    // Hide button when all projects are loaded
+    loadMoreBtn.style.display =
+        displayedProjects >= projects.length ? "none" : "block";
+}
+
+// Load 3 more projects
+function loadMoreProjects() {
+
+    displayedProjects = Math.min(
+        displayedProjects + batchSize,
+        projects.length
+    );
+
+    renderProjects();
+}
+
+// Button click event
+loadMoreBtn.addEventListener("click", loadMoreProjects);
+
+// Display first 3 projects
+displayedProjects = Math.min(batchSize, projects.length);
+renderProjects();
+
+const message = document.getElementById("message");
+const charCount = document.getElementById("charCount");
+const submitBtn = document.getElementById("submitBtn");
+
+// Listen for user input
+message.addEventListener("input", function() {
+
+    // Get the number of characters
+    const count = this.value.length;
+
+    // Update character counter
+    charCount.textContent = count;
+
+    // Turn counter red above 450 characters
+    if (count > 450) {
+        charCount.classList.add("warning");
+    } else {
+        charCount.classList.remove("warning");
+    }
+
+    // Disable submit when limit is reached
+    submitBtn.disabled = count >= 500;
+
+});
+
+function updateActiveNav() {
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 100) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const activeLink = document.querySelector(
+                'nav a[href="#' + section.id + '"]'
+            );
+
+            if (activeLink) {
+                activeLink.classList.add('active');
+
+                if (navIndicator) {
+                    navIndicator.style.width = activeLink.offsetWidth + 'px';
+                    navIndicator.style.left = activeLink.offsetLeft + 'px';
+                }
+            }
+        }
+    });
+}
+
+// Listen for scrolling
+window.addEventListener('scroll', updateActiveNav);
+
+// Update when page loads
+window.addEventListener('load', updateActiveNav);
+
+// Update when window resizes
+window.addEventListener('resize', updateActiveNav);
 
     </script>
     
