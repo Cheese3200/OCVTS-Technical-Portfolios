@@ -266,7 +266,40 @@
           <p>Experience: <span id="expYears">3</span>+ years</p>
       </footer> 
 
+    <!-- Delayed welcome modal (Challenge 20.1) -->
+    <div id="welcomeModal" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeMessage" hidden>
+      <div class="welcome-modal__content">
+        <button class="welcome-modal__close" type="button" aria-label="Close welcome message">&times;</button>
+        <h2 id="welcomeTitle">Welcome!</h2>
+        <p id="welcomeMessage">Thanks for exploring my portfolio!</p>
+        <button class="welcome-modal__button" type="button">Continue exploring</button>
+      </div>
+    </div>
+
     <script>
+
+        /* Challenge 20.1 - Delayed Welcome Alert */
+        function showWelcomeMessage() {
+            const welcomeModal = document.getElementById("welcomeModal");
+            if (!welcomeModal) return;
+
+            welcomeModal.hidden = false;
+            const closeButton = welcomeModal.querySelector(".welcome-modal__close");
+            const continueButton = welcomeModal.querySelector(".welcome-modal__button");
+
+            function closeWelcomeMessage() {
+                welcomeModal.hidden = true;
+            }
+
+            closeButton.addEventListener("click", closeWelcomeMessage, { once: true });
+            continueButton.addEventListener("click", closeWelcomeMessage, { once: true });
+            welcomeModal.addEventListener("click", function (event) {
+                if (event.target === welcomeModal) closeWelcomeMessage();
+            }, { once: true });
+        }
+
+        // Wait five seconds before showing the welcome message.
+        window.setTimeout(showWelcomeMessage, 5000);
 
         /* dark mode*/
 
